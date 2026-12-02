@@ -8,7 +8,9 @@ tones. There is nothing to configure: enable the plugin and the theme is on.
 > In the desktop app the bubbles have rounded corners. The terminal can only draw rectangles, so there
 > the prompts and replies sit in padded boxes in the same colours. Editor integrations are not themed.
 
-<!-- Screenshots: add an image of the theme here. -->
+![cc-carbon-theme in the desktop app and in the terminal](docs/preview.svg)
+
+<sub>Illustration of the theme; the exact look follows your app and terminal fonts.</sub>
 
 ## Colours
 

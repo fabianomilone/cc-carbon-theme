@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="cc-carbon-theme preview: desktop app with rounded bubbles and terminal with square boxes">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+      .label { font-size: 13px; fill: #8a7b6e; letter-spacing: 1.5px; }
+      .txt { font-size: 15px; fill: #f2ece4; }
+      .mtxt { font-size: 14px; fill: #f2ece4; }
+      .head { font-weight: 700; fill: #ebc391; }
+      .bold { font-weight: 700; fill: #d97757; }
+      .code { fill: #e0a458; }
+      .link { fill: #d97757; text-decoration: underline; }
+      .bullet { fill: #ebc391; }
+      .quote { fill: #a8998a; }
+    </style>
+  </defs>
+
+  <!-- page background -->
+  <rect width="1200" height="640" fill="#141312"/>
+
+  <!-- ===== Desktop app ===== -->
+  <text x="40" y="44" class="sans label">DESKTOP APP</text>
+  <rect x="32" y="60" width="556" height="548" rx="14" fill="#1f1e1c" stroke="#2e2b28"/>
+  <circle cx="56" cy="82" r="6" fill="#3a3632"/><circle cx="76" cy="82" r="6" fill="#3a3632"/><circle cx="96" cy="82" r="6" fill="#3a3632"/>
+
+  <!-- user bubble -->
+  <rect x="196" y="116" width="364" height="70" rx="16" fill="#4a2a1c"/>
+  <text x="214" y="146" class="sans txt">Add a dark mode toggle to the</text>
+  <text x="214" y="168" class="sans txt">settings page, please.</text>
+
+  <!-- assistant bubble -->
+  <rect x="60" y="208" width="500" height="372" rx="16" fill="#2B2B2B"/>
+  <text x="80" y="244" class="sans txt"><tspan class="head" font-size="18">Dark mode toggle</tspan></text>
+  <text x="80" y="278" class="sans txt">I added a switch in <tspan class="code">SettingsPage.tsx</tspan> that</text>
+  <text x="80" y="300" class="sans txt">stores the choice in <tspan class="bold">local storage</tspan>.</text>
+  <text x="80" y="336" class="sans txt"><tspan class="bullet">•</tspan>  New hook <tspan class="code">useTheme()</tspan> reads the setting</text>
+  <text x="80" y="362" class="sans txt"><tspan class="bullet">•</tspan>  Colours come from <tspan class="code">tokens.css</tspan></text>
+  <text x="80" y="388" class="sans txt"><tspan class="bullet">•</tspan>  Docs: <tspan class="link">theming guide</tspan></text>
+  <rect x="80" y="410" width="3" height="40" fill="#a8998a"/>
+  <text x="94" y="426" class="sans txt"><tspan class="quote">The system preference is used until</tspan></text>
+  <text x="94" y="446" class="sans txt"><tspan class="quote">the user picks a mode.</tspan></text>
+  <rect x="80" y="474" width="460" height="82" rx="8" fill="#1f1f1f"/>
+  <text x="96" y="502" class="mono mtxt"><tspan class="bold">const</tspan> [mode, setMode] = <tspan class="code">useTheme</tspan>()</text>
+  <text x="96" y="526" class="mono mtxt"><tspan class="quote">// 'light' | 'dark' | 'system'</tspan></text>
+
+  <!-- ===== Terminal ===== -->
+  <text x="632" y="44" class="sans label">TERMINAL</text>
+  <rect x="624" y="60" width="544" height="548" rx="10" fill="#161616" stroke="#2a2a2a"/>
+  <circle cx="648" cy="82" r="6" fill="#3a3632"/><circle cx="668" cy="82" r="6" fill="#3a3632"/><circle cx="688" cy="82" r="6" fill="#3a3632"/>
+
+  <!-- user box -->
+  <rect x="648" y="116" width="496" height="70" fill="#4a2a1c"/>
+  <text x="668" y="146" class="mono mtxt">Add a dark mode toggle to the</text>
+  <text x="668" y="168" class="mono mtxt">settings page, please.</text>
+
+  <!-- assistant box -->
+  <rect x="648" y="208" width="496" height="372" fill="#2B2B2B"/>
+  <text x="668" y="244" class="mono mtxt"><tspan class="head">Dark mode toggle</tspan></text>
+  <text x="668" y="278" class="mono mtxt">I added a switch in <tspan class="code">SettingsPage.tsx</tspan></text>
+  <text x="668" y="300" class="mono mtxt">that stores the choice in <tspan class="bold">local</tspan></text>
+  <text x="668" y="322" class="mono mtxt"><tspan class="bold">storage</tspan>.</text>
+  <text x="668" y="356" class="mono mtxt"><tspan class="bullet">•</tspan> New hook <tspan class="code">useTheme()</tspan> reads it</text>
+  <text x="668" y="380" class="mono mtxt"><tspan class="bullet">•</tspan> Colours come from <tspan class="code">tokens.css</tspan></text>
+  <text x="668" y="404" class="mono mtxt"><tspan class="bullet">•</tspan> Docs: <tspan class="link">theming guide</tspan></text>
+  <text x="668" y="438" class="mono mtxt"><tspan class="quote">│ The system preference is used</tspan></text>
+  <text x="668" y="460" class="mono mtxt"><tspan class="quote">│ until the user picks a mode.</tspan></text>
+  <text x="668" y="502" class="mono mtxt"><tspan class="bold">const</tspan> [mode, setMode] = <tspan class="code">useTheme</tspan>()</text>
+  <text x="668" y="526" class="mono mtxt"><tspan class="quote">// 'light' | 'dark' | 'system'</tspan></text>
+</svg>
