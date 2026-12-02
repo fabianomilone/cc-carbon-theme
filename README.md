@@ -1,12 +1,12 @@
 # cc-carbon-theme
 
-A single, fixed theme for the **Claude desktop app**: warm terracotta and charcoal. Your prompts sit in a
+A single, fixed theme for **Claude Code**, in the desktop app and in the terminal: warm terracotta and charcoal. Your prompts sit in a
 rounded terracotta bubble, the replies in a rounded charcoal one, and the replies' markdown (inline code,
 bold text, headings, links, bullets, quotes and rules) is coloured in matching amber, terracotta and honey
 tones. There is nothing to configure: enable the plugin and the theme is on.
 
-> This plugin only changes the desktop app. The terminal UI (and editor integrations) draw no themes, so
-> nothing changes there.
+> In the desktop app the bubbles have rounded corners. The terminal can only draw rectangles, so there
+> the prompts and replies sit in padded boxes in the same colours. Editor integrations are not themed.
 
 <!-- Screenshots: add an image of the theme here. -->
 
@@ -51,7 +51,7 @@ In the desktop app, where `/plugin` does not run: click **+** next to the prompt
   app's default colours.
 - The prompt bubble is styled through the app's theme style rules; its text keeps the app's colour.
 - Only one theme can stand at a time: another plugin that sets a theme replaces this one for the session.
-- Desktop app only, as noted above.
+- Rounded corners in the desktop app only; the terminal shows square boxes.
 
 ## License
 

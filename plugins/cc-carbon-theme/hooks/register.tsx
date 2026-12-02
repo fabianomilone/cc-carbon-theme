@@ -29,14 +29,28 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // Replies: markdown in the theme colours inside a box with a rounded border in the bubble colour
-  // (a ui.render tree replaces the app's own bubble, so the style rule's radius does not apply here).
+  // Replies: markdown in the theme colours inside a box in the bubble colour. On desktop a rounded border
+  // in the same colour rounds it (a ui.render tree replaces the app's own bubble, so the style rule's radius
+  // does not apply); the terminal gets a plain padded box, since a border would draw as line characters.
   on('ui.render', { component: 'AssistantMessage' }, ($, e) => {
     const t = $.ui.resolve(e)
     const { Box } = t
+    const rounded = e.surface === 'terminal' ? {} : { borderStyle: 'round', borderColor: THEME.reply.bg }
     return (
-      <Box backgroundColor={THEME.reply.bg} borderStyle="round" borderColor={THEME.reply.bg} paddingX={2} paddingY={1} marginTop={1}>
+      <Box backgroundColor={THEME.reply.bg} {...rounded} paddingX={2} paddingY={1} marginTop={1}>
         {renderMarkdown(e.props.text, t)}
+      </Box>
+    )
+  })
+
+  // Prompts in the terminal: a padded box in the prompt colour (the terminal draws no theme style).
+  // Elsewhere the style rule set at session.start draws the rounded bubble, so the app's own row is kept.
+  on('ui.render', { component: 'UserMessage' }, ($, e, next) => {
+    if (e.surface !== 'terminal' || e.props.task || e.props.from) return next(e)
+    const { Box, Text } = $.ui.resolve(e)
+    return (
+      <Box backgroundColor={THEME.prompt.bg} paddingX={2} paddingY={1} marginTop={1}>
+        <Text>{e.props.text}</Text>
       </Box>
     )
   })

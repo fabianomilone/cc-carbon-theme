@@ -1,7 +1,7 @@
 {
   "name": "cc-carbon-theme",
-  "version": "0.1.0",
-  "description": "A warm terracotta and charcoal theme for the Claude desktop app: rounded chat bubbles and coloured reply markdown",
+  "version": "0.2.0",
+  "description": "A warm terracotta and charcoal theme for Claude Code (desktop app and terminal): rounded chat bubbles and coloured reply markdown",
   "author": {
     "name": "Fabiano Milone"
   },
