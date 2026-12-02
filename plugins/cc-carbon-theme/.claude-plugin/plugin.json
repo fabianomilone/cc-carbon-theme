@@ -1,0 +1,11 @@
+{
+  "name": "cc-carbon-theme",
+  "version": "0.1.0",
+  "description": "A warm terracotta and charcoal theme for the Claude desktop app: rounded chat bubbles and coloured reply markdown",
+  "author": {
+    "name": "Fabiano Milone"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/fabianomilone/cc-carbon-theme",
+  "repository": "https://github.com/fabianomilone/cc-carbon-theme"
+}

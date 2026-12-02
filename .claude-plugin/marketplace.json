@@ -1,0 +1,14 @@
+{
+  "name": "cc-carbon-theme",
+  "owner": {
+    "name": "Fabiano Milone"
+  },
+  "description": "A warm terracotta and charcoal theme for the Claude desktop app",
+  "plugins": [
+    {
+      "name": "cc-carbon-theme",
+      "source": "./plugins/cc-carbon-theme",
+      "description": "A warm terracotta and charcoal theme for the Claude desktop app: rounded chat bubbles and coloured reply markdown"
+    }
+  ]
+}

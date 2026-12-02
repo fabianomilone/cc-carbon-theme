@@ -1,0 +1,5 @@
+.claude-plugin/types/
+plugins/cc-carbon-theme/.claude-plugin/types/
+plugins/cc-carbon-theme/tsconfig.json
+node_modules/
+.DS_Store
