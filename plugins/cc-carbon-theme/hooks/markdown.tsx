@@ -3,7 +3,7 @@
 // Tables fall back to the engine's Markdown element.
 
 // Colours of the plugin's fixed theme, used by the reply renderer.
-export const MD: Record<'code' | 'bold' | 'heading' | 'link' | 'bullet' | 'quote' | 'rule', string> = {
+export const MD: Record<'code' | 'codeBg' | 'bold' | 'heading' | 'link' | 'bullet' | 'quote' | 'rule', string> = {
   code: '#e0a458',
   bold: '#d97757',
   heading: '#ebc391',
@@ -11,6 +11,7 @@ export const MD: Record<'code' | 'bold' | 'heading' | 'link' | 'bullet' | 'quote
   bullet: '#ebc391',
   quote: '#a8998a',
   rule: '#3a3029',
+  codeBg: '#3a3029',
 }
 
 type El = any
@@ -30,7 +31,8 @@ export function inline(s: string, t: Table, keyBase: string): El[] {
     if (at > last) out.push(s.slice(last, at))
     const tok = m[0]
     const key = `${keyBase}-${k++}`
-    if (m[1]) out.push(<Text key={key} color={MD.code}>{tok.slice(1, -1)}</Text>)
+    // inline code: monospaced on a dark chip, padded with non-breaking spaces
+    if (m[1]) out.push(<Text key={key} mono color={MD.code} backgroundColor={MD.codeBg}>{`\u00a0${tok.slice(1, -1)}\u00a0`}</Text>)
     else if (m[2]) out.push(<Text key={key} bold color={MD.bold}>{tok.slice(2, -2)}</Text>)
     else if (m[3]) {
       const [, label, href] = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/) ?? []
@@ -102,7 +104,7 @@ export function renderMarkdown(src: string, t: Table, tone?: string): El {
       const structured = q.length > 1 && q.some(l => !l.trim() || /^(\s*([-*+]|\d+[.)])\s| {0,3}#{1,6}\s|\s*```)/.test(l))
       push(!structured
         ? (
-          <Box flexDirection="row">
+          <Box flexDirection="row" alignItems="flex-start">
             <Text color={MD.quote}>│ </Text>
             <Text color={MD.quote}>{inline(q.map(l => l.trim()).join(' '), t, `q${i}`)}</Text>
           </Box>
@@ -131,7 +133,7 @@ export function renderMarkdown(src: string, t: Table, tone?: string): El {
             text += ' ' + (lines[i++] ?? '').trim()
           }
           items.push(
-            <Box key={`li${i}`} flexDirection="row" paddingLeft={depth * 2}>
+            <Box key={`li${i}`} flexDirection="row" alignItems="flex-start" paddingLeft={depth * 2}>
               <Box width={marker.length + 1} flexShrink={0}><Text color={MD.bullet}>{marker}</Text></Box>
               <Box flexGrow={1} flexShrink={1}><Text color={tone}>{inline(text, t, `li${i}`)}</Text></Box>
             </Box>,
