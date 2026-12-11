@@ -18,6 +18,8 @@ tones. There is nothing to configure: enable the plugin and the theme is on.
 | --- | --- |
 | Prompt bubble | `#4a2a1c` |
 | Reply bubble | `#2B2B2B` |
+| `/commands` in prompts and replies | `#ebc391` |
+| `@path` mentions in your prompts | `#f5e6d3` on `#7a4330` |
 | Inline code | `#e0a458`, monospaced on `#3a3029` |
 | Bold text | `#d97757` |
 | Headings | `#ebc391` |

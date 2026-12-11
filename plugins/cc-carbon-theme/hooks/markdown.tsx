@@ -3,7 +3,7 @@
 // Tables fall back to the engine's Markdown element.
 
 // Colours of the plugin's fixed theme, used by the reply renderer.
-export const MD: Record<'code' | 'codeBg' | 'bold' | 'heading' | 'link' | 'bullet' | 'quote' | 'rule', string> = {
+export const MD: Record<'code' | 'codeBg' | 'command' | 'bold' | 'heading' | 'link' | 'bullet' | 'quote' | 'rule', string> = {
   code: '#e0a458',
   bold: '#d97757',
   heading: '#ebc391',
@@ -12,13 +12,17 @@ export const MD: Record<'code' | 'codeBg' | 'bold' | 'heading' | 'link' | 'bulle
   quote: '#a8998a',
   rule: '#3a3029',
   codeBg: '#3a3029',
+  command: '#ebc391',
 }
 
 type El = any
 type Table = { Box: any; Text: any; Link: any; Code: any; Markdown: any }
 
-// `code`, **bold**, *italic* / _italic_, [text](url)
-const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\[[^\]\n]+\]\([^)\s]+\))|(\*[^*\s][^*\n]*\*)|(\b_[^_\n]+_\b)/g
+// `code`, **bold**, *italic* / _italic_, [text](url), and a bare /command after a space or at the start
+const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\[[^\]\n]+\]\([^)\s]+\))|(\*[^*\s][^*\n]*\*)|(\b_[^_\n]+_\b)|((?<=^|\s)\/[A-Za-z][\w:-]*(?=[\s.,;!?)]|$))/g
+
+// Inline code that is a /command (with or without arguments), drawn as a command instead of code
+const CODE_COMMAND = /^\/[A-Za-z][\w:-]*(?:\s|$)/
 
 /** Renders the inline tokens of one line (code, bold, italic, links) as Text elements in the theme colours. */
 export function inline(s: string, t: Table, keyBase: string): El[] {
@@ -31,8 +35,10 @@ export function inline(s: string, t: Table, keyBase: string): El[] {
     if (at > last) out.push(s.slice(last, at))
     const tok = m[0]
     const key = `${keyBase}-${k++}`
+    // a /command, bare or in backticks: in the command colour, as in the prompts
+    if (m[6] || (m[1] && CODE_COMMAND.test(tok.slice(1, -1)))) out.push(<Text key={key} color={MD.command}>{m[6] ? tok : tok.slice(1, -1)}</Text>)
     // inline code: monospaced on a dark chip, padded with non-breaking spaces
-    if (m[1]) out.push(<Text key={key} mono color={MD.code} backgroundColor={MD.codeBg}>{`\u00a0${tok.slice(1, -1)}\u00a0`}</Text>)
+    else if (m[1]) out.push(<Text key={key} mono color={MD.code} backgroundColor={MD.codeBg}>{`\u00a0${tok.slice(1, -1)}\u00a0`}</Text>)
     else if (m[2]) out.push(<Text key={key} bold color={MD.bold}>{tok.slice(2, -2)}</Text>)
     else if (m[3]) {
       const [, label, href] = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/) ?? []

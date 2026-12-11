@@ -43,15 +43,50 @@ export const register: Register = on => {
     )
   })
 
-  // Prompts in the terminal: a padded box in the prompt colour (the terminal draws no theme style).
-  // Elsewhere the style rule set at session.start draws the rounded bubble, so the app's own row is kept.
+  // Prompts: drawn by the plugin in the terminal (no theme style there) and, elsewhere, only when they hold
+  // a /command, so the command is drawn in its colour; other prompts keep the app's own rounded bubble.
   on('ui.render', { component: 'UserMessage' }, ($, e, next) => {
-    if (e.surface !== 'terminal' || e.props.task || e.props.from) return next(e)
+    if (e.props.task || e.props.from) return next(e)
+    const terminal = e.surface === 'terminal'
+    if (!terminal && !COMMAND.test(e.props.text)) return next(e)
     const { Box, Text } = $.ui.resolve(e)
+    const rounded = terminal ? {} : { borderStyle: 'round', borderColor: THEME.prompt.bg }
     return (
-      <Box backgroundColor={THEME.prompt.bg} paddingX={2} paddingY={1} marginTop={1}>
-        <Text>{e.props.text}</Text>
+      <Box backgroundColor={THEME.prompt.bg} {...rounded} paddingX={2} paddingY={1} marginTop={1}>
+        <Text>{promptParts(e.props.text, Text)}</Text>
       </Box>
     )
   })
+}
+
+/**
+ * A /command at the start or after a space, made of letters, digits, `-`, `_` and `:` (e.g. `/log-task`,
+ * `/elite-dev:init-open2`), so paths like `/usr/bin` or dates like `12/03` are not matched.
+ */
+const COMMAND = /(?<=^|\s)\/[A-Za-z][\w:-]*(?=\s|$)/
+
+/** Colour of a /command: the theme's honey, about 7:1 on the prompt bubble. */
+const COMMAND_COLOR = '#ebc391'
+
+/** A /command (drawn in the command colour) or an @path mention (drawn as a chip). */
+const PART = new RegExp(`(${COMMAND.source})|((?<=^|\\s)@[^\\s]+)`, 'g')
+
+/** Colours of an @path chip: a lighter terracotta behind light text. */
+const CHIP_STYLE = { color: '#f5e6d3', backgroundColor: '#7a4330' } as const
+
+/** Splits a prompt into plain text, coloured /commands and @path chips (padded with non-breaking spaces). */
+function promptParts(text: string, Text: any): any[] {
+  const out: any[] = []
+  let last = 0
+  let k = 0
+  for (const m of text.matchAll(PART)) {
+    const at = m.index ?? 0
+    if (at > last) out.push(text.slice(last, at))
+    out.push(m[1]
+      ? <Text key={`p${k++}`} color={COMMAND_COLOR}>{m[0]}</Text>
+      : <Text key={`p${k++}`} {...CHIP_STYLE}>{` ${m[0]} `}</Text>)
+    last = at + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return out
 }
